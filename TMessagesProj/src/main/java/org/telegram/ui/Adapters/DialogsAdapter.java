@@ -1527,6 +1527,30 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
                 }
             }
         }
+
+        // Mercurygram: hide channels from chat list
+        if (UserConfig.getInstance(currentAccount).hideChannels) {
+            for (int i = 0; i < itemInternals.size(); ++i) {
+                ItemInternal item = itemInternals.get(i);
+                if (item.viewType == VIEW_TYPE_DIALOG && item.dialog != null && item.dialog.id < 0 && !item.isFolder) {
+                    if (ChatObject.isChannelAndNotMegaGroup(-item.dialog.id, currentAccount)) {
+                        itemInternals.remove(i);
+                        i--;
+                    }
+                }
+            }
+        }
+
+        // Mercurygram: hide archive folder from chat list
+        if (UserConfig.getInstance(currentAccount).hideArchiveFolder && folderId == 0) {
+            for (int i = 0; i < itemInternals.size(); ++i) {
+                ItemInternal item = itemInternals.get(i);
+                if (item.viewType == VIEW_TYPE_DIALOG && item.dialog != null && item.dialog instanceof TLRPC.TL_dialogFolder) {
+                    itemInternals.remove(i);
+                    i--;
+                }
+            }
+        }
     }
 
     public int getItemHeight(int position) {

@@ -8,4 +8,10 @@
     <string name="Filesize">File size</string>
     <string name="HideAllTab">Hide \"All Chats\" tab</string>
     <string name="HideAllTabAbout">Press \"Back\" on home page to open it.</string>
+    <string name="HideChannels">Hide channels</string>
+    <string name="HideChannelsAbout">Hide channel conversations from the chat list.</string>
+    <string name="HideArchiveFolder">Hide archive folder</string>
+    <string name="HideArchiveFolderAbout">Remove the archive folder from the chat list.</string>
+    <string name="HideGlobalSearch">Hide global search</string>
+    <string name="HideGlobalSearchAbout">Remove the search icon from the action bar.</string>
 </resources>
