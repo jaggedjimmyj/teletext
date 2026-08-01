@@ -78,6 +78,9 @@ public class UserConfig extends BaseController {
     public boolean useRearRoundVideos = false;
     public boolean sendLargePhotos = false;
     public boolean hideAllTab = false;
+    public boolean hideChannels = false;
+    public boolean hideArchiveFolder = false;
+    public boolean hideGlobalSearch = false;
 
     public volatile byte[] savedPasswordHash;
     public volatile byte[] savedSaltedPassword;
@@ -175,6 +178,9 @@ public class UserConfig extends BaseController {
                     editor.putBoolean("useRearRoundVideos", useRearRoundVideos);
                     editor.putBoolean("sendLargePhotos", sendLargePhotos);
                     editor.putBoolean("hideAllTab", hideAllTab);
+                    editor.putBoolean("hideChannels", hideChannels);
+                    editor.putBoolean("hideArchiveFolder", hideArchiveFolder);
+                    editor.putBoolean("hideGlobalSearch", hideGlobalSearch);
 
                     editor.putString("genericAnimationsStickerPack", genericAnimationsStickerPack);
                     editor.putLong("lastUpdatedGenericAnimations", lastUpdatedGenericAnimations);
@@ -321,6 +327,9 @@ public class UserConfig extends BaseController {
             useRearRoundVideos = preferences.getBoolean("useRearRoundVideos", false);
             sendLargePhotos = preferences.getBoolean("sendLargePhotos", false);
             hideAllTab = preferences.getBoolean("hideAllTab", false);
+            hideChannels = preferences.getBoolean("hideChannels", false);
+            hideArchiveFolder = preferences.getBoolean("hideArchiveFolder", false);
+            hideGlobalSearch = preferences.getBoolean("hideGlobalSearch", false);
 
             genericAnimationsStickerPack = preferences.getString("genericAnimationsStickerPack", null);
             lastUpdatedGenericAnimations = preferences.getLong("lastUpdatedGenericAnimations", 0);
@@ -489,6 +498,9 @@ public class UserConfig extends BaseController {
         useRearRoundVideos = false;
         sendLargePhotos = false;
         hideAllTab = false;
+        hideChannels = false;
+        hideArchiveFolder = false;
+        hideGlobalSearch = false;
         loginTime = (int) (System.currentTimeMillis() / 1000);
         lastContactsSyncTime = (int) (System.currentTimeMillis() / 1000) - 23 * 60 * 60;
         lastHintsSyncTime = (int) (System.currentTimeMillis() / 1000) - 25 * 60 * 60;
